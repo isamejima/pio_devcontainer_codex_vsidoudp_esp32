@@ -1,0 +1,42 @@
+{
+  "name": "PlatformIO ESP32",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "remoteUser": "vscode",
+  "containerEnv": {
+    "PLATFORMIO_CORE_DIR": "/home/vscode/.platformio"
+  },
+  "mounts": [
+    "source=platformio-core-cache,target=/home/vscode/.platformio,type=volume"
+  ],
+  "runArgs": [
+    // USB serial pass-through template (uncomment the device that exists on your host)
+    // "--device=/dev/ttyUSB0:/dev/ttyUSB0",
+    // "--device=/dev/ttyACM0:/dev/ttyACM0",
+    // "--group-add=dialout"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "platformio.platformio-ide",
+        "openai.chatgpt",
+        "ms-vscode.cpptools",
+        "ms-vscode.vscode-serial-monitor"
+        // ESP32 (Xtensa) target uses this setup; enable when ARM Cortex target is used.
+        // "marus25.cortex-debug"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "platformio-ide.useBuiltinPIOCore": true
+      }
+    }
+  },
+  "postCreateCommand": "npm install -g @openai/codex && pio --version && pio pkg install --project-dir ."
+}

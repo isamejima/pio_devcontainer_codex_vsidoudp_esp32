@@ -1,0 +1,19 @@
+# Project-local Codex configuration
+# Adjust values as needed for your workflow.
+
+model = "gpt-5.3"
+reasoning_effort = "high"
+
+[execution]
+approval_policy = "never"
+sandbox_mode = "danger-full-access"
+network_access = true
+
+[project]
+language = "ja"
+notes = "ESP32 / PlatformIO project"
+instructions_file = ".codex/AGENTS.md"
+
+[agents]
+multi_agent = true
+default_roles = ["research", "implement", "review"]
